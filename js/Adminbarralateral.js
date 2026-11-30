@@ -108,3 +108,4 @@ function cargarBarraLateralAdmin() {
 
 // Arranca apenas el DOM esté listo
 document.addEventListener("DOMContentLoaded", cargarBarraLateralAdmin);
+
