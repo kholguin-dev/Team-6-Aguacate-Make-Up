@@ -9,6 +9,23 @@ function obtenerRutaBaseFooter() {
     return "";
 }
 
+// Indica si hay una sesión activa cuyo rol es administrador
+function esAdministradorActivo() {
+    try {
+        const token = localStorage.getItem("tokenJWT");
+        const datoUsuario = localStorage.getItem("usuarioActivo");
+
+        if (!token || !datoUsuario) {
+            return false;
+        }
+
+        const usuario = JSON.parse(datoUsuario);
+        return String(usuario.rol || "").trim().toLowerCase() === "administrador";
+    } catch (error) {
+        return false;
+    }
+}
+
 // Actualiza los hipervínculos y rutas de imágenes para mantener la coherencia de navegación
 function ajustarRutasFooter(contenedor) {
     const rutaBase = obtenerRutaBaseFooter();
@@ -40,7 +57,13 @@ function ajustarRutasFooter(contenedor) {
         } else if (destino === "novedades") {
             enlace.href = rutaBase + "index.html#novedades";
         } else if (destino === "admin") {
-            enlace.href = rutaBase + "vistas/admin-productos.html";
+            if (esAdministradorActivo()) {
+                enlace.href = rutaBase + "vistas/admin-productos.html";
+            } else {
+                // Solo los administradores con sesión activa ven este enlace
+                const elementoLista = enlace.closest("li") || enlace;
+                elementoLista.remove();
+            }
         }
     });
 }

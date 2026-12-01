@@ -21,10 +21,8 @@ function protegerAccesoAdmin() {
     // 4. Verificar si existe una sesion
     if (!token || !datoUsuario) {
 
-        alert("Debes iniciar sesión para acceder a esta sección.");
-
-        // Redirigir al login
-        window.location.href = rutaBase + "vistas/inicio sesion.html";
+        // Redirigir al login (replace evita que "Atrás" vuelva a esta página)
+        window.location.replace(rutaBase + "vistas/inicio sesion.html");
 
         return;
     }
