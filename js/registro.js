@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // 8. Enviar los datos al backend
             const respuesta = await fetch(
-                "https://team-6-aguacate-make-up-back-production.up.railway.app/api/usuarios",
+                "https://team-6-aguacate-make-up-back-production-2870f1a1.up.railway.app/api/usuarios",
                 {
                     method: "POST",
 

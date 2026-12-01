@@ -1,7 +1,7 @@
 
 // Comunicación entre el panel administrativo y back Spring Boot.
 
-const ADMIN_API_URL = "https://team-6-aguacate-make-up-back-production.up.railway.app/api";
+const ADMIN_API_URL = "https://team-6-aguacate-make-up-back-production-2870f1a1.up.railway.app/api";
 const AdminProductosAPI = {
 
     async solicitar(endpoint, opciones = {}) {

@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // Solicitud AUTENTICACIÓN al back
             const respuesta = await fetch(
-                "https://team-6-aguacate-make-up-back-production.up.railway.app/api/auth/login",
+                "https://team-6-aguacate-make-up-back-production-2870f1a1.up.railway.app/api/auth/login",
                 {
                     method: "POST",
                     headers: {
