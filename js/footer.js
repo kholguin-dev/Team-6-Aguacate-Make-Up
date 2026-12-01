@@ -16,7 +16,7 @@ function ajustarRutasFooter(contenedor) {
     // Sincroniza la ruta del isotipo institucional
     const imagenLogo = contenedor.querySelector("#imagenLogoFooter");
     if (imagenLogo) {
-        imagenLogo.src = rutaBase + "img/Logo transparente · Footer · %23310055.png";
+        imagenLogo.src = rutaBase + "img/logo-footer-310055.png";
     }
 
     // Vincula el título de marca con la página inicial
