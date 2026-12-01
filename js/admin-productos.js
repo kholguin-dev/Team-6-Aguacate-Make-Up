@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 [];
 
             // Normalizamos los productos recibidos desde Java
-            return listaProductos.map((producto) => {
+            const productosNormalizados = listaProductos.map((producto) => {
 
                 // Extraer categoria y subcategoria si vienen como objetos
                 const subcategoriaObjeto = producto.subcategoria;
@@ -157,6 +157,40 @@ document.addEventListener("DOMContentLoaded", () => {
                         ?? false
                 };
             });
+
+            // El listado de productos no incluye las imágenes: para los que
+            // no traen una, se consulta su imagen principal al backend.
+            return await Promise.all(
+                productosNormalizados.map(async (producto) => {
+
+                    if (producto.imagen || !producto.id) {
+                        return producto;
+                    }
+
+                    try {
+                        const imagenes =
+                            await window.AdminProductosAPI.obtenerImagenes(producto.id);
+
+                        const lista = Array.isArray(imagenes) ? imagenes : [];
+
+                        const principal =
+                            lista.find((imagen) => imagen.esPrincipal === true)
+                            || lista[0];
+
+                        if (principal?.url) {
+                            producto.imagen = principal.url;
+                        }
+
+                    } catch (errorImagen) {
+                        console.warn(
+                            `No se pudo cargar la imagen del producto ${producto.id}`,
+                            errorImagen
+                        );
+                    }
+
+                    return producto;
+                })
+            );
 
         } catch (error) {
 

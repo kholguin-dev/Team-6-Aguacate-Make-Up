@@ -98,6 +98,17 @@ const AdminProductosAPI = {
             }
         );
     },
+    //Consultar las imágenes de un producto
+    async obtenerImagenes(idProducto) {
+
+        // Realizar petición HTTP GET
+        return await this.solicitar(
+            `/productos/${idProducto}/imagenes`,
+            {
+                method: "GET"
+            }
+        );
+    },
     //Actualizar producto por id
         async actualizarProducto(id, producto) {
 
