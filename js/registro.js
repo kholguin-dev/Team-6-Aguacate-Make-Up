@@ -81,8 +81,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
-            // 9. Convertir la respuesta del backend a JSON
-            const datosRespuesta = await respuesta.json();
+            // 9. Leer la respuesta del backend (puede venir vacía o no ser JSON)
+            const textoRespuesta = await respuesta.text();
+
+            let datosRespuesta = {};
+
+            if (textoRespuesta) {
+                try {
+                    datosRespuesta = JSON.parse(textoRespuesta);
+                } catch (errorJson) {
+                    console.error("Respuesta no válida del backend:", textoRespuesta);
+                }
+            }
 
             // 10. Comprobar si el backend respondió con error
             if (!respuesta.ok) {
@@ -90,7 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(
                     datosRespuesta.message ||
                     datosRespuesta.mensaje ||
-                    "No fue posible registrar el usuario."
+                    (respuesta.status >= 500
+                        ? "El servidor presenta problemas en este momento. Inténtalo nuevamente más tarde."
+                        : "No fue posible registrar el usuario. Verifica tus datos e inténtalo nuevamente.")
                 );
 
             }
