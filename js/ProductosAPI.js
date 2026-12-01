@@ -1,6 +1,6 @@
 // El catálogo utiliza este servicio para obtener los productos publicados - conexion conel back
 
-const API_BASE_URL = "https://team-6-aguacate-make-up-back-production.up.railway.app/api";
+const API_BASE_URL = "https://team-6-aguacate-make-up-back-production-2870f1a1.up.railway.app/api";
 
 const ProductosAPI = {
 
