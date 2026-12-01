@@ -59,7 +59,7 @@ function ajustarRutasHeader(contenedor) {
 
     if (imagenLogo) {
         imagenLogo.src = rutaBase +
-            "img/Logo transparente · Header · %238339B6.png";
+            "img/logo-header-8339B6.png";
     }
 
     // CONFIGURAR LOS ENLACES DE NAVEGACIÓN
